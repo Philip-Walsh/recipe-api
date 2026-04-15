@@ -47,6 +47,31 @@ public class RecipesController : ControllerBase
         return await query.ToListAsync();
     }
 
+    [HttpGet("random")]
+    public async Task<ActionResult<Recipe>> GetRandomRecipe()
+    {
+        var count = await _context.Recipes.CountAsync();
+        if (count == 0)
+        {
+            return NotFound("No recipes found.");
+        }
+
+        var randomIndex = new Random().Next(0, count);
+        var recipe = await _context.Recipes
+            .Include(r => r.Ingredients)
+            .Include(r => r.Instructions)
+            .Include(r => r.Nutrition)
+            .Skip(randomIndex)
+            .FirstOrDefaultAsync();
+
+        if (recipe == null)
+        {
+            return NotFound();
+        }
+
+        return recipe;
+    }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<Recipe>> GetRecipe(string id)
     {
