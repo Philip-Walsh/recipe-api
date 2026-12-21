@@ -1,6 +1,44 @@
 @RecipeApi_HostAddress = http://localhost:5122
 
-GET {{RecipeApi_HostAddress}}/weatherforecast/
+GET {{RecipeApi_HostAddress}}/v1/recipes
 Accept: application/json
 
 ###
+
+GET {{RecipeApi_HostAddress}}/v1/recipes?cuisine=italian
+Accept: application/json
+
+###
+
+GET {{RecipeApi_HostAddress}}/v1/recipes/random
+Accept: application/json
+
+###
+
+GET {{RecipeApi_HostAddress}}/v1/recipes/recipe_001
+Accept: application/json
+
+###
+
+POST {{RecipeApi_HostAddress}}/v1/recipes
+Content-Type: application/json
+
+{
+  "name": "Tomato Soup",
+  "description": "Simple roasted tomato soup.",
+  "recipeCategory": "Starter",
+  "recipeCuisine": "French",
+  "prepTime": "PT10M",
+  "cookTime": "PT25M",
+  "recipeYield": "2 servings",
+  "ingredients": [
+    { "name": "tomatoes", "quantity": 800, "unit": "g" }
+  ],
+  "instructions": [
+    { "stepNumber": 1, "text": "Roast the tomatoes, then blend and season." }
+  ]
+}
+
+###
+
+GET {{RecipeApi_HostAddress}}/healthz
