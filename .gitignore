@@ -69,3 +69,9 @@ coverage/
 .vscode/
 *.user
 launchSettings.json
+# Local secrets and certificates
+*.env
+.secrets/
+*.pem
+*.crt
+*.key
